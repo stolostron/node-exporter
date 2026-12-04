@@ -1,6 +1,6 @@
 module github.com/prometheus/node_exporter
 
-go 1.23.0
+go 1.25
 
 require (
 	github.com/alecthomas/kingpin/v2 v2.4.0
@@ -40,7 +40,7 @@ require (
 	github.com/dennwc/ioctl v1.0.0 // indirect
 	github.com/google/go-cmp v0.6.0 // indirect
 	github.com/jpillora/backoff v1.0.0 // indirect
-	github.com/klauspost/compress v1.17.9 // indirect
+	github.com/klauspost/compress v1.20.2 // indirect
 	github.com/kylelemons/godebug v1.1.0 // indirect
 	github.com/mdlayher/genetlink v1.3.2 // indirect
 	github.com/mdlayher/socket v0.4.1 // indirect
