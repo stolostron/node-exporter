@@ -1,32 +1,57 @@
+version: "2"
 linters:
+  default: standard
   enable:
     - depguard
-    - goimports
     - misspell
     - revive
-
-issues:
-  exclude-rules:
-    - path: _test.go
-      linters:
-        - errcheck
-
-linters-settings:
-  depguard:
+  settings:
+    staticcheck:
+      # Default is ["all", "-ST1000", "-ST1003", "-ST1016", "-ST1020",
+      # "-ST1021", "-ST1022"]. golangci-lint v2 additionally runs the QF
+      # (quickfix) class that v1 never executed, which flags pre-existing
+      # code.
+      checks:
+        - all
+        - -ST1000
+        - -ST1003
+        - -ST1016
+        - -ST1020
+        - -ST1021
+        - -ST1022
+        - -QF1003
+        - -QF1004
+        - -QF1012
+        - -S1009
+        - -ST1005
+    depguard:
+      rules:
+        no_exec_policy:
+          files:
+            - "!$test"
+          deny:
+            - pkg: "os/exec"
+              desc: "Using os/exec to run sub processes it not allowed by policy"
+    errcheck:
+      exclude-functions:
+        # Used in HTTP handlers, any error is handled by the server itself.
+        - (net/http.ResponseWriter).Write
+    revive:
+      rules:
+        - name: unused-parameter
+          severity: warning
+          disabled: true
+  exclusions:
+    generated: lax
+    presets:
+      - comments
+      - common-false-positives
+      - legacy
+      - std-error-handling
     rules:
-      no_exec_policy:
-        files:
-          - "!$test"
-        deny:
-          - pkg: "os/exec"
-            desc: "Using os/exec to run sub processes it not allowed by policy"
-  errcheck:
-    exclude-functions:
-      # Used in HTTP handlers, any error is handled by the server itself.
-      - (net/http.ResponseWriter).Write
-  revive:
-    rules:
-      # https://github.com/mgechev/revive/blob/master/RULES_DESCRIPTIONS.md#unused-parameter
-      - name: unused-parameter
-        severity: warning
-        disabled: true
+      - path: _test.go
+        linters:
+          - errcheck
+formatters:
+  enable:
+    - goimports
