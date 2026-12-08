@@ -1,3 +1,4 @@
-[submodule "promu"]
-	path = promu
-	url = https://github.com/prometheus/promu
+[submodule "openshift-node-exporter"]
+	path = openshift-node-exporter
+	url = https://github.com/openshift/node_exporter.git
+	branch = release-5.1

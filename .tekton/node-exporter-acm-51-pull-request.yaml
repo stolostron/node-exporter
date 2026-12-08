@@ -36,7 +36,7 @@ spec:
   - name: hermetic
     value: true
   - name: prefetch-input
-    value: '[{"path": ".", "type": "gomod"}, {"path": "promu/", "type": "gomod"}]'
+    value: '[{"path": "openshift-node-exporter/.", "type": "gomod"}]'
   - name: build-source-image
     value: "true"
   pipelineRef:
