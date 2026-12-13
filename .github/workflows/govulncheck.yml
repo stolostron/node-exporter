@@ -25,6 +25,6 @@ jobs:
         run: sudo apt-get update && sudo apt-get -y install libsnmp-dev
         if: github.repository == 'prometheus/snmp_exporter'
       - id: govulncheck
-        uses: golang/govulncheck-action@3fa7bd9cee2cfdf3499a8803b226e43de7b7cdb4 # master
+        uses: golang/govulncheck-action@d7259e386792f25980258e34450d611b2848c534 # master
         env:
           GOOS: ${{ contains(github.repository, 'windows_exporter') && 'windows' || '' }}
