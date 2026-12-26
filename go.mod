@@ -1,6 +1,6 @@
 module github.com/prometheus/node_exporter
 
-go 1.25.0
+go 1.26.0
 
 require (
 	github.com/alecthomas/kingpin/v2 v2.4.0
@@ -15,7 +15,7 @@ require (
 	github.com/jsimonetti/rtnetlink/v2 v2.2.0
 	github.com/lufia/iostat v1.2.1
 	github.com/mattn/go-xmlrpc v0.0.3
-	github.com/mdlayher/ethtool v0.6.1
+	github.com/mdlayher/ethtool v0.7.0
 	github.com/mdlayher/netlink v1.11.2
 	github.com/mdlayher/wifi v0.8.0
 	github.com/opencontainers/selinux v1.15.1
@@ -27,7 +27,7 @@ require (
 	github.com/prometheus/exporter-toolkit v0.17.1
 	github.com/prometheus/procfs v0.21.1
 	github.com/safchain/ethtool v0.7.0
-	golang.org/x/sys v0.47.0
+	golang.org/x/sys v0.49.0
 	howett.net/plist v1.0.1
 )
 
